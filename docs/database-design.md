@@ -2,6 +2,12 @@
 
 本稿依 2026-12-04 討論，以 BOM 維護、製令、生產登錄三個模組規劃資料。原材料批次與來源採預設範例資料。設計依據見 [系統分析紀錄](system-analysis-log.md)。
 
+## HTML MVP 實作補充
+
+首版介面採原生 HTML、CSS、JavaScript，後端採 Node.js 24 與 SQLite。下方 PostgreSQL 型別為原設計提案，實際結構見 [schema.sql](../server/schema.sql)。MVP 將重量以百萬分之一 kg 的整數保存，比例換算採精確整數運算並四捨五入至六位小數。
+
+實作表名依序為 items、lots、boms、bom_lines、orders、order_materials、records、inputs、record_events，共九張。操作角色、核准與確認時間保存在相關資料中。更正建立新的生產紀錄修訂，既有已確認修訂供查詢使用，直到新版確認。
+
 ## 設計提案與待確認事項
 
 資料型別暫以 PostgreSQL 表達。主鍵採 bigint identity，日期採 date，時間採 timestamptz，顯示時區暫採 Asia/Taipei。重量暫採 numeric(18,6)，以 kg 表示，支援小數。小數位數、四捨五入方式及資料庫選型待確認。

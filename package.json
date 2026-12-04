@@ -1,0 +1,18 @@
+{
+  "name": "food-traceability-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test server/*.test.js",
+    "check": "node --check server/domain.js && node --check server/index.js && node --check public/js/app.js && node --check public/js/ui.js && node --check public/js/orders.js && node --check public/js/boms.js && node --check public/js/production.js && node --check public/js/trace.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
