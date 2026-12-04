@@ -2,7 +2,7 @@
 
 文件版本為 0.1 草案，整理日期為 2026-12-04。
 
-HTML MVP 已開始實作，介面採原生 HTML、CSS、JavaScript，Node.js 與 SQLite 提供 API 及資料保存。啟動方式與本版採用的設計預設見 [README](../README.md)。下方標示為提案的項目仍可依後續討論調整。
+HTML MVP 已開始實作，介面採原生 HTML、CSS、JavaScript，Python 與 SQLite 提供 API 及資料保存。啟動方式與本版採用的設計預設見 [README](../README.md)。下方標示為提案的項目仍可依後續討論調整。
 
 ## 1. 專案目的與文件依據
 

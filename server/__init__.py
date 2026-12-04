@@ -1,0 +1,1 @@
+"""Food traceability MVP backend."""

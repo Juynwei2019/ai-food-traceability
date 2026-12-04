@@ -4,7 +4,7 @@
 
 ## HTML MVP 實作補充
 
-首版介面採原生 HTML、CSS、JavaScript，後端採 Node.js 24 與 SQLite。下方 PostgreSQL 型別為原設計提案，實際結構見 [schema.sql](../server/schema.sql)。MVP 將重量以百萬分之一 kg 的整數保存，比例換算採精確整數運算並四捨五入至六位小數。
+首版介面採原生 HTML、CSS、JavaScript，後端採 Python 3.11 以上版本與 SQLite。下方 PostgreSQL 型別為原設計提案，實際結構見 [schema.sql](../server/schema.sql)。MVP 將重量以百萬分之一 kg 的整數保存，比例換算採精確整數運算並四捨五入至六位小數。
 
 實作表名依序為 items、lots、boms、bom_lines、orders、order_materials、records、inputs、record_events，共九張。操作角色、核准與確認時間保存在相關資料中。更正建立新的生產紀錄修訂，既有已確認修訂供查詢使用，直到新版確認。
 

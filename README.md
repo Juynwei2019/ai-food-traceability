@@ -3,20 +3,19 @@ AI-powered food traceability and anomaly audit system for fresh food manufacturi
 
 ## HTML MVP
 
-使用原生 HTML、CSS、JavaScript 開發介面，Node.js 提供 API，SQLite 保存模擬資料。
+使用原生 HTML、CSS、JavaScript 開發介面，Python 提供 API，SQLite 保存模擬資料。
 
 ### 啟動
 
-需要 Node.js 24 或更新版本。
+需要 Python 3.11 或更新版本，執行所需套件皆為 Python 標準函式庫。
 
 ```sh
-npm ci --cache /tmp/tracelab-npm-cache
-npm start
+python3 -m server.app
 ```
 
-瀏覽器開啟執行主機的連接埠 3000。可透過 `PORT` 指定其他連接埠，開發時使用 `npm run dev` 自動重啟後端。
+瀏覽器開啟執行主機的連接埠 3000。可透過 `PORT` 指定其他連接埠，開發時使用 `python3 -m server.app --reload` 在 Python 程式或資料結構檔變更時自動重啟後端。
 
-上述安裝指令將雲端環境的套件快取放在可寫入的 `/tmp`。
+若已安裝 Node.js 與 npm，也可沿用 `npm start`、`npm run dev` 啟動指令，兩者均呼叫 Python 後端。
 
 首次啟動會建立 `data/tracelab.sqlite` 並載入範例。後續啟動沿用資料，開啟同一服務的瀏覽器可查看相同內容。`DB_PATH` 可指定另一個 SQLite 檔案路徑。
 
@@ -42,16 +41,18 @@ npm start
 ### 開發檢查
 
 ```sh
-npm run check
-npm test
+python3 -m compileall -q server
+python3 -m unittest discover -s server -p 'test_*.py' -v
 ```
 
-`npm test` 使用獨立測試資料庫，檢查重量精度、配方生效、版本提醒、更正歷程、雙向追溯及 SQLite 重啟保存。
+Python 測試使用獨立資料庫，檢查重量精度、配方生效、版本提醒、更正歷程、雙向追溯、並行送出及 SQLite 重啟保存。`npm test` 也會執行同一組 Python 測試；`npm run check` 另以 Node.js 檢查瀏覽器 JavaScript 語法。
 
 ### 檔案
 
 - `public/index.html` 為 HTML 入口。
 - `public/js/` 依模組組織瀏覽器原生 JavaScript。
 - `public/styles.css` 定義版面與手機響應式樣式。
-- `server/` 包含資料結構、業務規則、API 與範例初始化。
+- `server/app.py` 提供 HTTP API 與 HTML 靜態檔案服務。
+- `server/domain.py` 包含 SQLite 資料操作、業務規則與範例初始化。
+- `server/schema.sql` 定義資料表，`server/test_domain.py` 包含後端測試。
 - [系統分析文件](docs/system-analysis.md) 與 [資料表草案](docs/database-design.md) 提供需求與設計背景。
