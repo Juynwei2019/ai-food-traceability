@@ -15,8 +15,6 @@ python3 -m server.app
 
 瀏覽器開啟執行主機的連接埠 3000。可透過 `PORT` 指定其他連接埠，開發時使用 `python3 -m server.app --reload` 在 Python 程式或資料結構檔變更時自動重啟後端。
 
-若已安裝 Node.js 與 npm，也可沿用 `npm start`、`npm run dev` 啟動指令，兩者均呼叫 Python 後端。
-
 首次啟動會建立 `data/tracelab.sqlite` 並載入範例。後續啟動沿用資料，開啟同一服務的瀏覽器可查看相同內容。`DB_PATH` 可指定另一個 SQLite 檔案路徑。
 
 ### 操作流程
@@ -45,7 +43,7 @@ python3 -m compileall -q server
 python3 -m unittest discover -s server -p 'test_*.py' -v
 ```
 
-Python 測試使用獨立資料庫，檢查重量精度、配方生效、版本提醒、更正歷程、雙向追溯、並行送出及 SQLite 重啟保存。`npm test` 也會執行同一組 Python 測試；`npm run check` 另以 Node.js 檢查瀏覽器 JavaScript 語法。
+Python 測試使用獨立資料庫，檢查重量精度、配方生效、版本提醒、更正歷程、雙向追溯、並行送出及 SQLite 重啟保存。
 
 ### 檔案
 

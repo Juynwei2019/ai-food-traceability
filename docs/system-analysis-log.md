@@ -202,3 +202,9 @@
 - **實作內容**　沿用 API 路徑、九張資料表、既有 SQLite 資料與六位小數規則，移植配方生效、版本提醒、生產確認、更正歷程及雙向追溯。
 - **啟動方式**　使用 python3 -m server.app 啟動；原有 npm start、npm run dev 與 npm test 改為呼叫 Python。
 - **開發檢查**　11 項 Python 測試與瀏覽器主要流程檢查通過，既有資料的 API 回傳比對與 SQLite 完整性檢查通過。
+
+## 2026-12-04｜清理冗餘檔案
+
+- **已確認**　移除已無套件相依用途的 package.json 與 package-lock.json，啟動及測試統一使用 Python 指令。
+- **檔案清理**　移除未被引用的空白架構文件 architecture.md，以及本機 node_modules 中殘留的 npm 鎖定資訊。
+- **文件更新**　README 的啟動與測試說明已改為直接執行 Python；先前紀錄中的 npm 指令為當時的歷史作法。
